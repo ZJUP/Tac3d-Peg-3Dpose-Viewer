@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+.env
+.env.*
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Local Tac3D SDK copies can be large and machine-specific.
+vendor/
+Tac3D-SDK/
+
+# Rerun recordings and local data captures.
+*.rrd
+data/
+captures/
+
+# OS/editor files.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
