@@ -9,6 +9,7 @@
 - 轴线中心点 `center`
 - 轴线方向 `direction`
 - 便于观察的 yaw / pitch 角度
+<img width="1920" height="1080" alt="7f328a6fc3942f860cf8aeaa91e20b91" src="https://github.com/user-attachments/assets/abcb66cf-2b16-4019-bd13-881f5629e1a4" />
 
 注意：对理想圆柱或 peg 来说，仅靠接触线几何通常不能直接观测“绕自身轴线的旋转角”。所以这里的 3Dpose 更准确地说是 peg/cylinder 的 3D axis pose，而不是完整 6-DoF pose。
 
@@ -17,7 +18,11 @@
 需要：
 
 - 两个 Tac3D 触觉传感器
+  <img width="1280" height="1707" alt="eb9f934c2d5f1bcdbb66db57f93bbc36" src="https://github.com/user-attachments/assets/27ab049e-301f-477c-8f34-073758abc29f" />
+
 - Tac3D-Core 或 Tac3D-Desktop 正在运行
+  <img width="1911" height="1086" alt="71f1efd725f2f84ca660d4d442416553" src="https://github.com/user-attachments/assets/279b992a-f123-4dd2-a27e-53182d906372" />
+
 - Tac3D SDK 的 Python API：`PyTac3D.py`
 - Python 3.10+
 - Rerun Viewer
@@ -105,7 +110,7 @@ examples/run_viewer.ps1
 
 先从 Tac3D 点云里找出“有接触意义”的区域，再用 PCA 找出这片接触区域的主方向，最后把左右两个指尖的主方向融合成 peg/cylinder 的 3D 轴线方向。
 
-PCA 可以理解为“找一堆点最主要的延展方向”。如果接触区域像一条细长的线，那么这些点在某个方向上分布最长。PCA 会把这个最长方向找出来，这个方向就可以近似看成圆柱和指尖表面的接触线方向。
+PCA 可以理解为“找一堆点(点云)的最主要的延展方向, 即投影后在哪个方向的方法最大, 哪个方向就是主方向”。如果接触区域像一条细长的线，那么这些点在某个方向上分布最长。PCA 会把这个最长方向找出来，这个方向就可以近似看成圆柱和指尖表面的接触线方向。
 
 在单个指尖上：
 
